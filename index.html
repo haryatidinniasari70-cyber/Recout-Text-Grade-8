@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Unforgettable Experience – Learning Recount Text</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-dark: #3730A3;
+            --secondary: #0EA5E9;
+            --accent: #F59E0B;
+            --success: #10B981;
+            --danger: #EF4444;
+            --bg-main: #F8FAFC;
+            --card-bg: #FFFFFF;
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            
+            /* Structure Highlight Colors */
+            --orient-bg: #FEF3C7;
+            --orient-border: #F59E0B;
+            --events-bg: #DBEAFE;
+            --events-border: #3B82F6;
+            --reorient-bg: #D1FAE5;
+            --reorient-border: #10B981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        header {
+            background: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .student-badge {
+            background: #EEF2FF;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: none;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Typography */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            margin-bottom: 1.5rem;
+            border: 1px solid #E2E8F0;
+        }
+
+        h1 { font-size: 2.2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 0.5rem; }
+        h2 { font-size: 1.6rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem; }
+        h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .btn-secondary { background: var(--secondary); }
+        .btn-success { background: var(--success); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        /* Home Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .badge-info {
+            display: inline-block;
+            background: #DBEAFE;
+            color: #1D4ED8;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .input-group {
+            margin: 1rem 0;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 0.9rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #CBD5E1;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .input-group input:focus { border-color: var(--primary); }
+
+        .hero-illustration {
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0F2FE 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Objectives Grid */
+        .obj-list {
+            list-style: none;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .obj-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #F8FAFC;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            font-weight: 600;
+        }
+
+        .obj-num {
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 800;
+        }
+
+        /* Let's Explore Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 18px;
+            border-radius: 10px;
+            border: 2px solid #E2E8F0;
+            background: white;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            border-color: var(--primary);
+            background: #EEF2FF;
+            color: var(--primary);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .struct-box {
+            padding: 1rem 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border-left: 6px solid;
+        }
+        .orient { background: var(--orient-bg); border-color: var(--orient-border); }
+        .events { background: var(--events-bg); border-color: var(--events-border); }
+        .reorient { background: var(--reorient-bg); border-color: var(--reorient-border); }
+
+        .legend {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .legend span { display: flex; align-items: center; gap: 6px; }
+        .dot { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+        .translation {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(0,0,0,0.2);
+            font-style: italic;
+            color: #334155;
+            display: none;
+        }
+        .show-trans .translation { display: block; }
+
+        /* Vocabulary Flashcards */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .flashcard {
+            background-color: transparent;
+            height: 240px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 2px solid #E2E8F0;
+        }
+
+        .flashcard-front { background: white; }
+        .flashcard-back {
+            background: var(--primary);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .verb-type {
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: #F1F5F9;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .audio-btn {
+            background: #EEF2FF;
+            color: var(--primary);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-top: 12px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .audio-btn:hover { background: var(--primary); color: white; }
+
+        /* Practice Games */
+        .game-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .game-panel { display: none; }
+        .game-panel.active { display: block; }
+
+        /* Matching Game */
+        .match-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        .match-col { display: flex; flex-direction: column; gap: 10px; }
+        .match-item {
+            padding: 12px;
+            border: 2px solid #CBD5E1;
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            transition: 0.2s;
+        }
+        .match-item.selected { border-color: var(--primary); background: #EEF2FF; }
+        .match-item.matched { border-color: var(--success); background: #D1FAE5; color: #065F46; pointer-events: none; }
+
+        /* Drag & Drop / Classify */
+        .drag-pool {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #F1F5F9;
+            border-radius: 12px;
+        }
+        .draggable-card {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            border: 2px solid #CBD5E1;
+            cursor: grab;
+            font-size: 0.95rem;
+        }
+        .drop-zones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .drop-zone {
+            min-height: 150px;
+            border: 2px dashed #94A3B8;
+            border-radius: 12px;
+            padding: 1rem;
+            background: #F8FAFC;
+        }
+        .drop-zone h4 { margin-bottom: 8px; color: var(--primary); }
+
+        /* Arrange Sentences */
+        .arrange-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border: 2px solid #E2E8F0;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+        .arrange-controls button {
+            padding: 4px 10px;
+            margin-left: 4px;
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Fill in the blanks & Quiz */
+        .blank-select {
+            padding: 4px 8px;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            font-weight: 700;
+            color: var(--primary);
+            background: #EEF2FF;
+        }
+
+        .quiz-q {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #E2E8F0;
+        }
+        .quiz-opt {
+            display: block;
+            margin: 8px 0;
+            padding: 10px 14px;
+            border: 2px solid #E2E8F0;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .quiz-opt:hover { background: #F8FAFC; }
+
+        .feedback-msg {
+            margin-top: 1rem;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; }
+            .match-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">📘 RecountText VIII</div>
+    <nav>
+        <button class="nav-btn active" onclick="showSection('home')">Home</button>
+        <button class="nav-btn" onclick="showSection('objectives')">Objectives</button>
+        <button class="nav-btn" onclick="showSection('explore')">Let's Explore</button>
+        <button class="nav-btn" onclick="showSection('vocab')">Vocabulary Corner</button>
+        <button class="nav-btn" onclick="showSection('practice')">Let's Practice</button>
+    </nav>
+    <div id="studentDisplay" class="student-badge"></div>
+</header>
+
+<main>
+    <!-- 1. HOME PAGE -->
+    <section id="home" class="section active">
+        <div class="card hero">
+            <div>
+                <span class="badge-info">Mata Pelajaran: Bahasa Inggris • Kelas VIII SMP</span>
+                <h1>MY UNFORGETTABLE EXPERIENCE</h1>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Interactive Digital Learning Media for <strong>Recount Text</strong>. Learn how to tell your past stories, holidays, and unforgettable moments in English!
+                </p>
+
+                <div class="input-group">
+                    <label for="studentName">Nama Lengkap Peserta Didik:</label>
+                    <input type="text" id="studentName" placeholder="Contoh: Budi Santoso">
+                </div>
+                <div class="input-group">
+                    <label for="studentClass">Kelas:</label>
+                    <select id="studentClass">
+                        <option value="">-- Pilih Kelas --</option>
+                        <option value="VIII-A">VIII-A</option>
+                        <option value="VIII-B">VIII-B</option>
+                        <option value="VIII-C">VIII-C</option>
+                        <option value="VIII-D">VIII-D</option>
+                    </select>
+                </div>
+
+                <button class="btn" style="margin-top: 1rem; width: 100%; justify-content: center;" onclick="startLearning()">
+                    🚀 START LEARNING
+                </button>
+            </div>
+
+            <div class="hero-illustration">
+                <!-- SVG Illustration of Past Memories / Vacation Polaroid & Journal -->
+                <svg width="240" height="240" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="40" width="140" height="160" rx="12" transform="rotate(-6 30 40)" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+                    <rect x="45" y="55" width="110" height="95" rx="6" transform="rotate(-6 45 55)" fill="#38BDF8"/>
+                    <circle cx="125" cy="75" r="14" fill="#FDE047"/>
+                    <path d="M50 145 L85 100 L115 135 L135 115 L160 140 Z" fill="#10B981"/>
+                    <rect x="95" y="75" width="120" height="135" rx="12" transform="rotate(8 95 75)" fill="#4F46E5"/>
+                    <rect x="108" y="90" width="94" height="12" rx="4" transform="rotate(8 108 90)" fill="#A5B4FC"/>
+                    <rect x="105" y="112" width="80" height="8" rx="4" transform="rotate(8 105 112)" fill="#E0E7FF"/>
+                    <rect x="102" y="128" width="88" height="8" rx="4" transform="rotate(8 102 128)" fill="#E0E7FF"/>
+                    <rect x="99" y="144" width="60" height="8" rx="4" transform="rotate(8 99 144)" fill="#E0E7FF"/>
+                    <circle cx="185" cy="175" r="24" fill="#F59E0B"/>
+                    <path d="M177 175 L183 181 L195 169" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <p style="font-weight: 700; color: var(--primary); margin-top: 10px;">Capture & Share Your Past Stories!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. LEARNING OBJECTIVES -->
+    <section id="objectives" class="section">
+        <div class="card">
+            <h2>🎯 Learning Objectives (Tujuan Pembelajaran)</h2>
+            <p style="margin-bottom: 1.5rem; color: var(--text-muted);">Setelah mempelajari materi melalui media ini, peserta didik diharapkan mampu:</p>
+            
+            <ul class="obj-list">
+                <li class="obj-item"><span class="obj-num">1</span> Students can identify the social function of recount text.</li>
+                <li class="obj-item"><span class="obj-num">2</span> Students can identify the generic structure of recount text.</li>
+                <li class="obj-item"><span class="obj-num">3</span> Students can recognize past tense verbs and time connectives.</li>
+                <li class="obj-item"><span class="obj-num">4</span> Students can arrange sentences into a coherent recount paragraph.</li>
+                <li class="obj-item"><span class="obj-num">5</span> Students can write a simple recount text about their past experiences.</li>
+            </ul>
+
+            <div style="margin-top: 2rem; text-align: right;">
+                <button class="btn" onclick="showSection('explore')">Next: Let's Explore Materi ➔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. LET'S EXPLORE (MATERI) -->
+    <section id="explore" class="section">
+        <div class="card">
+            <h2>📖 Let's Explore: Recount Text</h2>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('tab-def', this)">A. Definition & Function</button>
+                <button class="tab-btn" onclick="openTab('tab-struct', this)">B. Generic Structure</button>
+                <button class="tab-btn" onclick="openTab('tab-lang', this)">C. Language Features</button>
+                <button class="tab-btn" onclick="openTab('tab-example', this)">D. Example Text</button>
+            </div>
+
+            <!-- Tab A -->
+            <div id="tab-def" class="tab-content active">
+                <h3>A. Definition of Recount Text</h3>
+                <p style="margin-bottom: 1rem;">
+                    <strong>Recount Text</strong> is a type of text in English that retells past events, experiences, or activities in chronological order.
+                    <br><em style="color: var(--text-muted);">(Teks Recount adalah jenis teks dalam bahasa Inggris yang menceritakan kembali kejadian, pengalaman, atau aktivitas di masa lampau secara berurutan).</em>
+                </p>
+                <h3>B. Social Function (Fungsi Sosial)</h3>
+                <p>
+                    To retell past experiences or events in order to <strong>inform</strong> or <strong>entertain</strong> the readers.
+                    <br><em style="color: var(--text-muted);">(Untuk menceritakan kembali pengalaman masa lalu guna memberikan informasi atau menghibur pembaca).</em>
+                </p>
+            </div>
+
+            <!-- Tab B -->
+            <div id="tab-struct" class="tab-content">
+                <h3>C. Generic Structure (Struktur Teks)</h3>
+                <div class="struct-box orient">
+                    <strong>1. Orientation (Pengenalan)</strong>
+                    <p>Introduces the participants (who), place (where), and time (when) the story happened.</p>
+                </div>
+                <div class="struct-box events">
+                    <strong>2. Events (Rangkaian Peristiwa)</strong>
+                    <p>Tells the series of events that happened in chronological order (First, Next, Then, After that).</p>
+                </div>
+                <div class="struct-box reorient">
+                    <strong>3. Reorientation (Penutup / Kesimpulan)</strong>
+                    <p>States the writer's personal feeling, comment, or closing statement about the experience (Optional).</p>
+                </div>
+            </div>
+
+            <!-- Tab C -->
+            <div id="tab-lang" class="tab-content">
+                <h3>D. Language Features (Unsur Kebahasaan)</h3>
+                <ul style="margin-left: 1.5rem; display: grid; gap: 10px;">
+                    <li><strong>Simple Past Tense:</strong> Menggunakan kata kerja bentuk ke-2 (Verb 2) seperti <em>went, visited, saw, played, was/were</em>.</li>
+                    <li><strong>Action Verbs:</strong> Kata kerja yang menunjukkan tindakan fisik, seperti <em>walked, swam, took, ate</em>.</li>
+                    <li><strong>Time Connectives:</strong> Kata penghubung waktu untuk mengurutkan kejadian, seperti <em>First, Then, Next, After that, Finally</em>.</li>
+                    <li><strong>Personal Participants:</strong> Menggunakan kata ganti orang pertama/tertentu, seperti <em>I, my family, we, my friends</em>.</li>
+                </ul>
+            </div>
+
+            <!-- Tab D -->
+            <div id="tab-example" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 1rem;">
+                    <h3>My Trip to Borobudur Temple</h3>
+                    <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.9rem;" onclick="toggleTranslation()">
+                        🌐 Show/Hide Terjemahan Indonesia
+                    </button>
+                </div>
+
+                <div class="legend">
+                    <span><i class="dot" style="background: var(--orient-border);"></i> Orientation</span>
+                    <span><i class="dot" style="background: var(--events-border);"></i> Events</span>
+                    <span><i class="dot" style="background: var(--reorient-border);"></i> Reorientation</span>
+                </div>
+
+                <div id="exampleTextContainer">
+                    <div class="struct-box orient">
+                        <p>Last month, my family and I <strong>went</strong> to Borobudur Temple in Magelang. We <strong>left</strong> home early in the morning by car.</p>
+                        <p class="translation">Bulan lalu, saya dan keluarga pergi ke Candi Borobudur di Magelang. Kami berangkat dari rumah pagi-pagi sekali menggunakan mobil.</p>
+                    </div>
+                    <div class="struct-box events">
+                        <p>First, we <strong>bought</strong> the entrance tickets at the counter. Then, we <strong>walked</strong> up the stairs to the top of the temple. The view from the top <strong>was</strong> amazing! After that, we <strong>took</strong> many photos together and <strong>talked</strong> with some foreign tourists.</p>
+                        <p class="translation">Pertama, kami membeli tiket masuk di loket. Kemudian, kami berjalan menaiki tangga menuju puncak candi. Pemandangan dari atas sangat menakjubkan! Setelah itu, kami mengambil banyak foto bersama dan berbincang dengan beberapa turis asing.</p>
+                    </div>
+                    <div class="struct-box reorient">
+                        <p>Finally, we <strong>went</strong> home at 4 PM. I <strong>felt</strong> very tired, but it <strong>was</strong> truly an unforgettable experience.</p>
+                        <p class="translation">Akhirnya, kami pulang pada pukul 4 sore. Saya merasa sangat lelah, tetapi itu benar-benar pengalaman yang tak terlupakan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; text-align: right;">
+                <button class="btn" onclick="showSection('vocab')">Next: Vocabulary Corner ➔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. VOCABULARY CORNER -->
+    <section id="vocab" class="section">
+        <div class="card">
+            <h2>🔤 Vocabulary Corner (Flashcards)</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                Klik pada kartu untuk membalik dan melihat arti Bahasa Indonesia. Klik tombol 🔊 untuk mendengarkan pengucapan!
+            </p>
+            <div class="vocab-grid" id="vocabGrid"></div>
+
+            <div style="margin-top: 2rem; text-align: right;">
+                <button class="btn" onclick="showSection('practice')">Next: Let's Practice ➔</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LET'S PRACTICE -->
+    <section id="practice" class="section">
+        <div class="card">
+            <h2>🎮 Let's Practice (Interactive Games)</h2>
+            <div class="game-selector">
+                <button class="tab-btn active" onclick="openGame('game1', this)">1. Matching Game</button>
+                <button class="tab-btn" onclick="openGame('game2', this)">2. Structure Drag & Drop</button>
+                <button class="tab-btn" onclick="openGame('game3', this)">3. Arrange Sentences</button>
+                <button class="tab-btn" onclick="openGame('game4', this)">4. Fill in the Blanks</button>
+                <button class="tab-btn" onclick="openGame('game5', this)">5. Multiple Choice Quiz</button>
+            </div>
+
+            <!-- GAME 1: MATCHING GAME -->
+            <div id="game1" class="game-panel active">
+                <h3>Game 1: Match Verb 2 with Indonesian Meaning</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Klik kata kerja di sebelah kiri, lalu klik artinya yang sesuai di sebelah kanan.</p>
+                <div class="match-container">
+                    <div class="match-col" id="matchLeft"></div>
+                    <div class="match-col" id="matchRight"></div>
+                </div>
+                <div id="matchFeedback" class="feedback-msg"></div>
+            </div>
+
+            <!-- GAME 2: DRAG AND DROP -->
+            <div id="game2" class="game-panel">
+                <h3>Game 2: Classify the Paragraphs (Drag & Drop)</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Seret (drag) potongan paragraf ke dalam kotak struktur teks yang tepat (Orientation, Events, atau Reorientation).</p>
+                
+                <div class="drag-pool" id="dragPool" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    <div class="draggable-card" draggable="true" ondragstart="drag(event)" id="drag1" data-target="events">
+                        "First, we set up our tent near the river. Then, we cooked noodles and sang songs around the campfire."
+                    </div>
+                    <div class="draggable-card" draggable="true" ondragstart="drag(event)" id="drag2" data-target="reorient">
+                        "We went back home on Sunday afternoon. We were very happy and wanted to go camping again next holiday."
+                    </div>
+                    <div class="draggable-card" draggable="true" ondragstart="drag(event)" id="drag3" data-target="orient">
+                        "Last weekend, my classmates and I went camping at Cikole Forest."
+                    </div>
+                </div>
+
+                <div class="drop-zones">
+                    <div class="drop-zone" id="orient" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <h4>1. Orientation</h4>
+                    </div>
+                    <div class="drop-zone" id="events" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <h4>2. Events</h4>
+                    </div>
+                    <div class="drop-zone" id="reorient" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <h4>3. Reorientation</h4>
+                    </div>
+                </div>
+                <button class="btn" style="margin-top: 1rem;" onclick="checkDragDrop()">Check Structure</button>
+                <div id="dragFeedback" class="feedback-msg"></div>
+            </div>
+
+            <!-- GAME 3: ARRANGE SENTENCES -->
+            <div id="game3" class="game-panel">
+                <h3>Game 3: Arrange Sentences into a Coherent Story</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">Gunakan tombol ▲ dan ▼ untuk menyusun kalimat acak menjadi paragraf Recount Text yang benar.</p>
+                <div id="arrangeList"></div>
+                <button class="btn" style="margin-top: 1rem;" onclick="checkArrange()">Check Order</button>
+                <div id="arrangeFeedback" class="feedback-msg"></div>
+            </div>
+
+            <!-- GAME 4: FILL IN THE BLANKS -->
+            <div id="game4" class="game-panel">
+                <h3>Game 4: Complete the Story with Simple Past Tense</h3>
+                <p style="line-height: 2.2; background: #F8FAFC; padding: 1.5rem; border-radius: 12px; border: 1px solid #CBD5E1;">
+                    Yesterday, Rina 
+                    <select class="blank-select" id="b1">
+                        <option value="">--pilih--</option>
+                        <option value="visit">visit</option>
+                        <option value="visited">visited</option>
+                        <option value="visiting">visiting</option>
+                    </select> 
+                    her grandmother in the village. She 
+                    <select class="blank-select" id="b2">
+                        <option value="">--pilih--</option>
+                        <option value="went">went</option>
+                        <option value="go">go</option>
+                        <option value="gone">gone</option>
+                    </select> 
+                    there by train. In the village, she 
+                    <select class="blank-select" id="b3">
+                        <option value="">--pilih--</option>
+                        <option value="help">help</option>
+                        <option value="helped">helped</option>
+                        <option value="helps">helps</option>
+                    </select> 
+                    her grandmother pick fresh vegetables. She 
+                    <select class="blank-select" id="b4">
+                        <option value="">--pilih--</option>
+                        <option value="was">was</option>
+                        <option value="is">is</option>
+                        <option value="were">were</option>
+                    </select> 
+                    very delighted.
+                </p>
+                <button class="btn" style="margin-top: 1rem;" onclick="checkBlanks()">Check Answers</button>
+                <div id="blankFeedback" class="feedback-msg"></div>
+            </div>
+
+            <!-- GAME 5: MULTIPLE CHOICE QUIZ -->
+            <div id="game5" class="game-panel">
+                <h3>Game 5: Final Evaluation Quiz</h3>
+                <div id="quizContainer"></div>
+                <button class="btn btn-success" onclick="submitQuiz()">Submit Final Quiz</button>
+                <div id="quizFeedback" class="feedback-msg"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    // --- NAVIGATION & STUDENT INFO ---
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.getAttribute('onclick').includes(id)) btn.classList.add('active');
+        });
+        window.scrollTo(0,0);
+    }
+
+    function startLearning() {
+        const name = document.getElementById('studentName').value.trim();
+        const sClass = document.getElementById('studentClass').value;
+        if (!name || !sClass) {
+            alert("Silakan isi Nama Lengkap dan Kelas terlebih dahulu!");
+            return;
+        }
+        const badge = document.getElementById('studentDisplay');
+        badge.innerText = `👤 ${name} (${sClass})`;
+        badge.style.display = 'inline-block';
+        showSection('objectives');
+    }
+
+    // --- TABS IN LET'S EXPLORE ---
+    function openTab(tabId, btn) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    function toggleTranslation() {
+        document.getElementById('exampleTextContainer').classList.toggle('show-trans');
+    }
+
+    // --- VOCABULARY FLASHCARDS & TTS ---
+    const vocabData = [
+        { v1: "Go", v2: "Went", type: "Irregular Verb", meaning: "Pergi", icon: "🚗" },
+        { v1: "Visit", v2: "Visited", type: "Regular Verb", meaning: "Mengunjungi", icon: "🏛️" },
+        { v1: "See", v2: "Saw", type: "Irregular Verb", meaning: "Melihat", icon: "👀" },
+        { v1: "Buy", v2: "Bought", type: "Irregular Verb", meaning: "Membeli", icon: "🛍️" },
+        { v1: "Play", v2: "Played", type: "Regular Verb", meaning: "Bermain", icon: "⚽" },
+        { v1: "Eat", v2: "Ate", type: "Irregular Verb", meaning: "Makan", icon: "🍜" },
+        { v1: "Swim", v2: "Swam", type: "Irregular Verb", meaning: "Berenang", icon: "🏊" },
+        { v1: "Take", v2: "Took", type: "Irregular Verb", meaning: "Mengambil (foto)", icon: "📸" }
+    ];
+
+    function renderVocab() {
+        const grid = document.getElementById('vocabGrid');
+        grid.innerHTML = vocabData.map(item => `
+            <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <span class="verb-type">${item.type}</span>
+                        <div style="font-size: 2.5rem; margin-bottom: 8px;">${item.icon}</div>
+                        <div style="font-size: 1.1rem; color: var(--text-muted);">V1: <strong>${item.v1}</strong></div>
+                        <div style="font-size: 1.4rem; color: var(--primary); font-weight: 800;">V2: ${item.v2}</div>
+                        <button class="audio-btn" onclick="speakWord(event, '${item.v1}, ${item.v2}')">🔊 Listen</button>
+                    </div>
+                    <div class="flashcard-back">
+                        <div style="font-size: 0.9rem; opacity: 0.8;">Arti Bahasa Indonesia:</div>
+                        <div style="font-size: 1.6rem; font-weight: 800; margin-top: 8px;">${item.meaning}</div>
+                        <div style="font-size: 0.85rem; margin-top: 15px;">(Klik untuk kembali)</div>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function speakWord(e, text) {
+        e.stopPropagation();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.85;
+        speechSynthesis.speak(utterance);
+    }
+
+    // --- PRACTICE GAMES SELECTOR ---
+    function openGame(gameId, btn) {
+        document.querySelectorAll('.game-panel').forEach(g => g.classList.remove('active'));
+        document.getElementById(gameId).classList.add('active');
+        btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+    }
+
+    // --- GAME 1: MATCHING ---
+    const matchPairs = [
+        { id: 1, verb: "Bought", mean: "Membeli" },
+        { id: 2, verb: "Swam", mean: "Berenang" },
+        { id: 3, verb: "Visited", mean: "Mengunjungi" },
+        { id: 4, verb: "Ate", mean: "Makan" }
+    ];
+    let selectedLeft = null;
+    let matchedCount = 0;
+
+    function initMatching() {
+        const leftCol = document.getElementById('matchLeft');
+        const rightCol = document.getElementById('matchRight');
+        const shuffledRight = [...matchPairs].sort(() => Math.random() - 0.5);
+
+        leftCol.innerHTML = matchPairs.map(p => `<div class="match-item" data-id="${p.id}" onclick="selectLeft(this)">${p.verb}</div>`).join('');
+        rightCol.innerHTML = shuffledRight.map(p => `<div class="match-item" data-id="${p.id}" onclick="selectRight(this)">${p.mean}</div>`).join('');
+    }
+
+    function selectLeft(el) {
+        document.querySelectorAll('#matchLeft .match-item').forEach(i => i.classList.remove('selected'));
+        el.classList.add('selected');
+        selectedLeft = el;
+    }
+
+    function selectRight(el) {
+        if (!selectedLeft) return;
+        const fb = document.getElementById('matchFeedback');
+        if (selectedLeft.dataset.id === el.dataset.id) {
+            selectedLeft.classList.remove('selected');
+            selectedLeft.classList.add('matched');
+            el.classList.add('matched');
+            selectedLeft = null;
+            matchedCount++;
+            if (matchedCount === matchPairs.length) {
+                showFeedback(fb, "🎉 Hebat! Semua kata kerja berhasil dicocokkan dengan benar!", true);
+            }
+        } else {
+            showFeedback(fb, "❌ Kurang tepat, coba pasangan yang lain!", false);
+        }
+    }
+
+    // --- GAME 2: DRAG & DROP ---
+    function allowDrop(ev) { ev.preventDefault(); }
+    function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+    function drop(ev) {
+        ev.preventDefault();
+        const data = ev.dataTransfer.getData("text");
+        const target = ev.target.closest('.drop-zone') || ev.target.closest('.drag-pool');
+        if (target) target.appendChild(document.getElementById(data));
+    }
+
+    function checkDragDrop() {
+        const cards = document.querySelectorAll('.draggable-card');
+        let correct = 0;
+        cards.forEach(c => {
+            if (c.parentElement.id === c.dataset.target) correct++;
+        });
+        const fb = document.getElementById('dragFeedback');
+        if (correct === 3) {
+            showFeedback(fb, "🎉 Sempurna! Kamu memahami struktur Orientation, Events, dan Reorientation dengan baik.", true);
+        } else {
+            showFeedback(fb, `⚠️ Baru ${correct} dari 3 paragraf yang berada di kotak yang tepat. Coba periksa kembali!`, false);
+        }
+    }
+
+    // --- GAME 3: ARRANGE SENTENCES ---
+    let sentences = [
+        { order: 3, text: "After that, we built a big sandcastle together." },
+        { order: 1, text: "Last Sunday, my friends and I went to Kuta Beach." },
+        { order: 4, text: "Finally, we went home at 5 PM. It was a wonderful day." },
+        { order: 2, text: "First, we swam in the blue sea for an hour." }
+    ];
+
+    function renderArrange() {
+        const list = document.getElementById('arrangeList');
+        list.innerHTML = sentences.map((s, idx) => `
+            <div class="arrange-item">
+                <span>${s.text}</span>
+                <div class="arrange-controls">
+                    <button onclick="moveSentence(${idx}, -1)">▲</button>
+                    <button onclick="moveSentence(${idx}, 1)">▼</button>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function moveSentence(idx, dir) {
+        const newIdx = idx + dir;
+        if (newIdx < 0 || newIdx >= sentences.length) return;
+        [sentences[idx], sentences[newIdx]] = [sentences[newIdx], sentences[idx]];
+        renderArrange();
+    }
+
+    function checkArrange() {
+        const isCorrect = sentences.every((s, i) => s.order === i + 1);
+        const fb = document.getElementById('arrangeFeedback');
+        if (isCorrect) {
+            showFeedback(fb, "🎉 Luar biasa! Urutan cerita sudah runtut dan padu.", true);
+        } else {
+            showFeedback(fb, "❌ Urutan kalimat belum tepat. Perhatikan kata kunci waktu (Last Sunday -> First -> After that -> Finally).", false);
+        }
+    }
+
+    // --- GAME 4: FILL IN THE BLANKS ---
+    function checkBlanks() {
+        const ans = { b1: "visited", b2: "went", b3: "helped", b4: "was" };
+        let score = 0;
+        for (let key in ans) {
+            if (document.getElementById(key).value === ans[key]) score++;
+        }
+        const fb = document.getElementById('blankFeedback');
+        if (score === 4) {
+            showFeedback(fb, "🎉 Benar semua (4/4)! Penggunaan Simple Past Tense kamu sangat tepat.", true);
+        } else {
+            showFeedback(fb, `⚠️ Skor kamu ${score}/4. Ingat, Recount Text selalu menggunakan Verb 2!`, false);
+        }
+    }
+
+    // --- GAME 5: MULTIPLE CHOICE QUIZ ---
+    const quizData = [
+        {
+            q: "1. What is the social function of a Recount Text?",
+            opts: ["To describe a person in detail", "To retell past events or experiences", "To explain how to make something"],
+            ans: 1
+        },
+        {
+            q: "2. Which part of Recount Text introduces who, where, and when the story happened?",
+            opts: ["Orientation", "Events", "Reorientation"],
+            ans: 0
+        },
+        {
+            q: "3. 'Yesterday, I ___ a delicious fried rice for breakfast.'",
+            opts: ["eat", "ate", "eaten"],
+            ans: 1
+        },
+        {
+            q: "4. Which of the following is a time connective?",
+            opts: ["Beautiful", "After that", "Swimming"],
+            ans: 1
+        }
+    ];
+
+    function renderQuiz() {
+        const container = document.getElementById('quizContainer');
+        container.innerHTML = quizData.map((item, qIdx) => `
+            <div class="quiz-q">
+                <p style="font-weight: 700; margin-bottom: 8px;">${item.q}</p>
+                ${item.opts.map((opt, oIdx) => `
+                    <label class="quiz-opt">
+                        <input type="radio" name="q${qIdx}" value="${oIdx}"> ${opt}
+                    </label>
+                `).join('')}
+            </div>
+        `).join('');
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        quizData.forEach((item, idx) => {
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            if (selected && parseInt(selected.value) === item.ans) score++;
+        });
+        const finalScore = (score / quizData.length) * 100;
+        const name = document.getElementById('studentName').value || "Peserta Didik";
+        const fb = document.getElementById('quizFeedback');
+        showFeedback(fb, `🏆 Selamat ${name}! Nilai Akhir Kuis Kamu: ${finalScore} (${score}/${quizData.length} benar).`, finalScore >= 75);
+    }
+
+    function showFeedback(el, msg, isSuccess) {
+        el.style.display = 'block';
+        el.innerText = msg;
+        el.style.background = isSuccess ? '#D1FAE5' : '#FEE2E2';
+        el.style.color = isSuccess ? '#065F46' : '#991B1B';
+    }
+
+    // Initialize all interactive components
+    renderVocab();
+    initMatching();
+    renderArrange();
+    renderQuiz();
+</script>
+
+</body>
+</html>
